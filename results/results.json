@@ -1,0 +1,630 @@
+{
+  "dataset": {
+    "messages": 5171,
+    "spam": 653,
+    "ham": 4518,
+    "duplicates_removed": 403,
+    "test_size": 1035,
+    "test_spam": 131
+  },
+  "grid": [
+    {
+      "accuracy": 0.9806763285024155,
+      "precision": 0.9663865546218487,
+      "recall": 0.8778625954198473,
+      "f1": 0.92,
+      "roc_auc": 0.9943761399716273,
+      "setting": "Unigram, raw TF",
+      "classifier": "Naive Bayes",
+      "cv_f1": 0.9399562326650379,
+      "cv_f1_sd": 0.026470242219530767,
+      "n_features": 6780
+    },
+    {
+      "accuracy": 0.9874396135265701,
+      "precision": 0.9836065573770492,
+      "recall": 0.916030534351145,
+      "f1": 0.9486166007905138,
+      "roc_auc": 0.9939623724920624,
+      "setting": "Unigram, raw TF",
+      "classifier": "Logistic Regression",
+      "cv_f1": 0.948310299672473,
+      "cv_f1_sd": 0.024244329076519966,
+      "n_features": 6780
+    },
+    {
+      "accuracy": 0.9884057971014493,
+      "precision": 0.983739837398374,
+      "recall": 0.9236641221374046,
+      "f1": 0.952755905511811,
+      "roc_auc": 0.9962676484496387,
+      "setting": "Unigram, raw TF",
+      "classifier": "Linear SVM",
+      "cv_f1": 0.9545031152261518,
+      "cv_f1_sd": 0.02379083520016229,
+      "n_features": 6780
+    },
+    {
+      "accuracy": 0.9806763285024155,
+      "precision": 0.9663865546218487,
+      "recall": 0.8778625954198473,
+      "f1": 0.92,
+      "roc_auc": 0.9941819225832602,
+      "setting": "Unigram, sublinear TF",
+      "classifier": "Naive Bayes",
+      "cv_f1": 0.9378683249565525,
+      "cv_f1_sd": 0.025292794782501023,
+      "n_features": 6780
+    },
+    {
+      "accuracy": 0.9855072463768116,
+      "precision": 0.9754098360655737,
+      "recall": 0.9083969465648855,
+      "f1": 0.9407114624505929,
+      "roc_auc": 0.996757414037695,
+      "setting": "Unigram, sublinear TF",
+      "classifier": "Logistic Regression",
+      "cv_f1": 0.947011770652224,
+      "cv_f1_sd": 0.021976410356253303,
+      "n_features": 6780
+    },
+    {
+      "accuracy": 0.9884057971014493,
+      "precision": 0.983739837398374,
+      "recall": 0.9236641221374046,
+      "f1": 0.952755905511811,
+      "roc_auc": 0.9974582854826725,
+      "setting": "Unigram, sublinear TF",
+      "classifier": "Linear SVM",
+      "cv_f1": 0.9585332032490882,
+      "cv_f1_sd": 0.019228491172170646,
+      "n_features": 6780
+    },
+    {
+      "accuracy": 0.9864734299516909,
+      "precision": 0.975609756097561,
+      "recall": 0.916030534351145,
+      "f1": 0.9448818897637795,
+      "roc_auc": 0.9934219414983448,
+      "setting": "Uni+bigram, sublinear",
+      "classifier": "Naive Bayes",
+      "cv_f1": 0.9458836463735676,
+      "cv_f1_sd": 0.020075787868661946,
+      "n_features": 9997
+    },
+    {
+      "accuracy": 0.9874396135265701,
+      "precision": 0.9916666666666667,
+      "recall": 0.9083969465648855,
+      "f1": 0.9482071713147411,
+      "roc_auc": 0.9958623252043505,
+      "setting": "Uni+bigram, sublinear",
+      "classifier": "Logistic Regression",
+      "cv_f1": 0.9473344827442798,
+      "cv_f1_sd": 0.02354768517389064,
+      "n_features": 9997
+    },
+    {
+      "accuracy": 0.9893719806763285,
+      "precision": 0.9918032786885246,
+      "recall": 0.9236641221374046,
+      "f1": 0.9565217391304348,
+      "roc_auc": 0.9976947240424238,
+      "setting": "Uni+bigram, sublinear",
+      "classifier": "Linear SVM",
+      "cv_f1": 0.952709252825735,
+      "cv_f1_sd": 0.01784175081992839,
+      "n_features": 9997
+    },
+    {
+      "accuracy": 0.9874396135265701,
+      "precision": 0.9682539682539683,
+      "recall": 0.9312977099236641,
+      "f1": 0.9494163424124513,
+      "roc_auc": 0.9931432817672093,
+      "setting": "Uni+bigram + engineered",
+      "classifier": "Naive Bayes",
+      "cv_f1": 0.9560136014297912,
+      "cv_f1_sd": 0.011557095703923185,
+      "n_features": 10003
+    },
+    {
+      "accuracy": 0.9864734299516909,
+      "precision": 0.9915966386554622,
+      "recall": 0.9007633587786259,
+      "f1": 0.944,
+      "roc_auc": 0.9962169830439775,
+      "setting": "Uni+bigram + engineered",
+      "classifier": "Logistic Regression",
+      "cv_f1": 0.9402585301189085,
+      "cv_f1_sd": 0.034088255076697146,
+      "n_features": 10003
+    },
+    {
+      "accuracy": 0.9893719806763285,
+      "precision": 0.9918032786885246,
+      "recall": 0.9236641221374046,
+      "f1": 0.9565217391304348,
+      "roc_auc": 0.998150712693373,
+      "setting": "Uni+bigram + engineered",
+      "classifier": "Linear SVM",
+      "cv_f1": 0.9465068124937783,
+      "cv_f1_sd": 0.029132499615324322,
+      "n_features": 10003
+    },
+    {
+      "accuracy": 0.9835748792270531,
+      "precision": 0.9384615384615385,
+      "recall": 0.9312977099236641,
+      "f1": 0.9348659003831418,
+      "roc_auc": 0.9950770114166048,
+      "setting": "Char 2-5 grams (char_wb)",
+      "classifier": "Naive Bayes",
+      "cv_f1": 0.9455409983895752,
+      "cv_f1_sd": 0.029024019716783058,
+      "n_features": 28354
+    },
+    {
+      "accuracy": 0.9884057971014493,
+      "precision": 0.983739837398374,
+      "recall": 0.9236641221374046,
+      "f1": 0.952755905511811,
+      "roc_auc": 0.9965209754779437,
+      "setting": "Char 2-5 grams (char_wb)",
+      "classifier": "Logistic Regression",
+      "cv_f1": 0.9613893787856735,
+      "cv_f1_sd": 0.02435380019668878,
+      "n_features": 28354
+    },
+    {
+      "accuracy": 0.9903381642512077,
+      "precision": 0.984,
+      "recall": 0.9389312977099237,
+      "f1": 0.9609375,
+      "roc_auc": 0.9967911909748024,
+      "setting": "Char 2-5 grams (char_wb)",
+      "classifier": "Linear SVM",
+      "cv_f1": 0.9625415124549672,
+      "cv_f1_sd": 0.021428893990696758,
+      "n_features": 28354
+    }
+  ],
+  "deploy_setting": "Uni+bigram + engineered",
+  "top_spam_terms": [
+    {
+      "term": "text",
+      "weight": 6.964
+    },
+    {
+      "term": "reply",
+      "weight": 6.03
+    },
+    {
+      "term": "free",
+      "weight": 5.245
+    },
+    {
+      "term": "your",
+      "weight": 4.926
+    },
+    {
+      "term": "mobile",
+      "weight": 4.445
+    },
+    {
+      "term": "phonetoken",
+      "weight": 4.351
+    },
+    {
+      "term": "service",
+      "weight": 4.118
+    },
+    {
+      "term": "arsenal",
+      "weight": 3.958
+    },
+    {
+      "term": "to",
+      "weight": 3.854
+    },
+    {
+      "term": "txt",
+      "weight": 3.834
+    },
+    {
+      "term": "new",
+      "weight": 3.678
+    },
+    {
+      "term": "your mobile",
+      "weight": 3.57
+    },
+    {
+      "term": "ringtone",
+      "weight": 3.483
+    },
+    {
+      "term": "tones",
+      "weight": 3.381
+    },
+    {
+      "term": "for",
+      "weight": 3.218
+    },
+    {
+      "term": "content",
+      "weight": 3.192
+    },
+    {
+      "term": "with",
+      "weight": 3.188
+    },
+    {
+      "term": "rgds",
+      "weight": 3.171
+    },
+    {
+      "term": "for sale",
+      "weight": 3.076
+    },
+    {
+      "term": "stop",
+      "weight": 2.997
+    }
+  ],
+  "top_ham_terms": [
+    {
+      "term": "my",
+      "weight": -4.618
+    },
+    {
+      "term": "gt",
+      "weight": -3.972
+    },
+    {
+      "term": "lt",
+      "weight": -3.959
+    },
+    {
+      "term": "lt gt",
+      "weight": -3.82
+    },
+    {
+      "term": "at",
+      "weight": -3.466
+    },
+    {
+      "term": "me",
+      "weight": -2.921
+    },
+    {
+      "term": "got",
+      "weight": -2.587
+    },
+    {
+      "term": "it",
+      "weight": -2.349
+    },
+    {
+      "term": "am",
+      "weight": -2.138
+    },
+    {
+      "term": "hey",
+      "weight": -2.1
+    },
+    {
+      "term": "in",
+      "weight": -1.838
+    },
+    {
+      "term": "was",
+      "weight": -1.832
+    },
+    {
+      "term": "up",
+      "weight": -1.787
+    },
+    {
+      "term": "if",
+      "weight": -1.766
+    },
+    {
+      "term": "that",
+      "weight": -1.766
+    },
+    {
+      "term": "can",
+      "weight": -1.619
+    },
+    {
+      "term": "ok",
+      "weight": -1.616
+    },
+    {
+      "term": "park",
+      "weight": -1.597
+    },
+    {
+      "term": "face",
+      "weight": -1.587
+    },
+    {
+      "term": "sat",
+      "weight": -1.559
+    }
+  ],
+  "engineered_weights": {
+    "length": 4.013,
+    "digits": 16.91,
+    "upper_ratio": 1.057,
+    "has_url": 4.617,
+    "has_currency": 3.177,
+    "exclaims": 2.538
+  },
+  "profile": {
+    "ham": {
+      "length": 70.895,
+      "digits": 0.297,
+      "upper_ratio": 0.077,
+      "has_url": 0.002,
+      "has_currency": 0.005,
+      "exclaims": 0.178
+    },
+    "spam": {
+      "length": 137.711,
+      "digits": 15.489,
+      "upper_ratio": 0.166,
+      "has_url": 0.187,
+      "has_currency": 0.364,
+      "exclaims": 0.698
+    }
+  },
+  "placeholders": {
+    "urltoken": {
+      "spam": 0.178,
+      "ham": 0.002
+    },
+    "phonetoken": {
+      "spam": 0.531,
+      "ham": 0.0
+    },
+    "currtoken": {
+      "spam": 0.363,
+      "ham": 0.005
+    },
+    "numtoken": {
+      "spam": 0.902,
+      "ham": 0.158
+    },
+    "emailtoken": {
+      "spam": 0.012,
+      "ham": 0.0
+    }
+  },
+  "errors": {
+    "Naive Bayes": {
+      "false_positives": [
+        {
+          "text": "Nokia phone is lovly..",
+          "score": 0.906
+        },
+        {
+          "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;",
+          "score": 0.847
+        },
+        {
+          "text": "K:)eng rocking in ashes:)",
+          "score": 0.506
+        },
+        {
+          "text": "Your bill at 3 is \u00a333.65 so thats not bad!",
+          "score": 0.838
+        }
+      ],
+      "false_negatives": [
+        {
+          "text": "Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo",
+          "score": 0.14
+        },
+        {
+          "text": "Burger King - Wanna play footy at a top stadium? Get 2 Burger King before 1st Sept and go Large or Super with Coca-Cola and walk out a winner",
+          "score": 0.247
+        },
+        {
+          "text": "Xmas & New Years Eve tickets are now on sale from the club, during the day from 10am till 8pm, and on Thurs, Fri & Sat night this week. They're selling fast!",
+          "score": 0.086
+        },
+        {
+          "text": "ringtoneking 84484",
+          "score": 0.376
+        },
+        {
+          "text": "Would you like to see my XXX pics they are so hot they were nearly banned in the uk!",
+          "score": 0.027
+        },
+        {
+          "text": "Babe: U want me dont u baby! Im nasty and have a thing 4 filthyguys. Fancy a rude time with a sexy bitch. How about we go slo n hard! Txt XXX SLO(4msgs)",
+          "score": 0.002
+        },
+        {
+          "text": "Missed call alert. These numbers called but left no message. 07008009200",
+          "score": 0.236
+        },
+        {
+          "text": "In The Simpsons Movie released in July 2007 name the band that died at the start of the film? A-Green Day, B-Blue Day, C-Red Day. (Send A, B or C)",
+          "score": 0.003
+        },
+        {
+          "text": "Latest News! Police station toilet stolen, cops have nothing to go on!",
+          "score": 0.059
+        }
+      ]
+    },
+    "Logistic Regression": {
+      "false_positives": [
+        {
+          "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;",
+          "score": 0.707
+        }
+      ],
+      "false_negatives": [
+        {
+          "text": "Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo",
+          "score": 0.069
+        },
+        {
+          "text": "You will recieve your tone within the next 24hrs. For Terms and conditions please see Channel U Teletext Pg 750",
+          "score": 0.365
+        },
+        {
+          "text": "Burger King - Wanna play footy at a top stadium? Get 2 Burger King before 1st Sept and go Large or Super with Coca-Cola and walk out a winner",
+          "score": 0.027
+        },
+        {
+          "text": "Xmas & New Years Eve tickets are now on sale from the club, during the day from 10am till 8pm, and on Thurs, Fri & Sat night this week. They're selling fast!",
+          "score": 0.217
+        },
+        {
+          "text": "RECPT 1/3. You have ordered a Ringtone. Your order is being processed...",
+          "score": 0.482
+        },
+        {
+          "text": "ringtoneking 84484",
+          "score": 0.215
+        },
+        {
+          "text": "Would you like to see my XXX pics they are so hot they were nearly banned in the uk!",
+          "score": 0.006
+        },
+        {
+          "text": "Babe: U want me dont u baby! Im nasty and have a thing 4 filthyguys. Fancy a rude time with a sexy bitch. How about we go slo n hard! Txt XXX SLO(4msgs)",
+          "score": 0.049
+        },
+        {
+          "text": "Missed call alert. These numbers called but left no message. 07008009200",
+          "score": 0.447
+        },
+        {
+          "text": "In The Simpsons Movie released in July 2007 name the band that died at the start of the film? A-Green Day, B-Blue Day, C-Red Day. (Send A, B or C)",
+          "score": 0.013
+        },
+        {
+          "text": "Ever thought about living a good life with a perfect partner? Just txt back NAME and AGE to join the mobile community. (100p/SMS)",
+          "score": 0.475
+        },
+        {
+          "text": "Latest News! Police station toilet stolen, cops have nothing to go on!",
+          "score": 0.007
+        },
+        {
+          "text": "TheMob>Hit the link to get a premium Pink Panther game, the new no. 1 from Sugababes, a crazy Zebra animation or a badass Hoody wallpaper-all 4 FREE!",
+          "score": 0.459
+        }
+      ]
+    },
+    "Linear SVM": {
+      "false_positives": [
+        {
+          "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;",
+          "score": 0.244
+        }
+      ],
+      "false_negatives": [
+        {
+          "text": "Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo",
+          "score": -0.503
+        },
+        {
+          "text": "You will recieve your tone within the next 24hrs. For Terms and conditions please see Channel U Teletext Pg 750",
+          "score": -0.103
+        },
+        {
+          "text": "Burger King - Wanna play footy at a top stadium? Get 2 Burger King before 1st Sept and go Large or Super with Coca-Cola and walk out a winner",
+          "score": -0.662
+        },
+        {
+          "text": "Xmas & New Years Eve tickets are now on sale from the club, during the day from 10am till 8pm, and on Thurs, Fri & Sat night this week. They're selling fast!",
+          "score": -0.262
+        },
+        {
+          "text": "ringtoneking 84484",
+          "score": -0.481
+        },
+        {
+          "text": "Would you like to see my XXX pics they are so hot they were nearly banned in the uk!",
+          "score": -0.842
+        },
+        {
+          "text": "Babe: U want me dont u baby! Im nasty and have a thing 4 filthyguys. Fancy a rude time with a sexy bitch. How about we go slo n hard! Txt XXX SLO(4msgs)",
+          "score": -0.546
+        },
+        {
+          "text": "In The Simpsons Movie released in July 2007 name the band that died at the start of the film? A-Green Day, B-Blue Day, C-Red Day. (Send A, B or C)",
+          "score": -0.855
+        },
+        {
+          "text": "Latest News! Police station toilet stolen, cops have nothing to go on!",
+          "score": -0.873
+        },
+        {
+          "text": "TheMob>Hit the link to get a premium Pink Panther game, the new no. 1 from Sugababes, a crazy Zebra animation or a badass Hoody wallpaper-all 4 FREE!",
+          "score": -0.057
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "Naive Bayes": {
+      "accuracy": 0.9874396135265701,
+      "precision": 0.9682539682539683,
+      "recall": 0.9312977099236641,
+      "f1": 0.9494163424124513,
+      "roc_auc": 0.9931432817672093,
+      "confusion": [
+        [
+          900,
+          4
+        ],
+        [
+          9,
+          122
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9864734299516909,
+      "precision": 0.9915966386554622,
+      "recall": 0.9007633587786259,
+      "f1": 0.944,
+      "roc_auc": 0.9962169830439775,
+      "confusion": [
+        [
+          903,
+          1
+        ],
+        [
+          13,
+          118
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "accuracy": 0.9893719806763285,
+      "precision": 0.9918032786885246,
+      "recall": 0.9236641221374046,
+      "f1": 0.9565217391304348,
+      "roc_auc": 0.998150712693373,
+      "confusion": [
+        [
+          903,
+          1
+        ],
+        [
+          10,
+          121
+        ]
+      ]
+    }
+  }
+}

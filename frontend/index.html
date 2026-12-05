@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#253d2c">
+<title>SMS Spam Detector</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="viz-root">
+<header class="top">
+  <div class="wrap masthead">
+    <div class="brand">
+      <p class="eyebrow">Analysis lab · SMS collection</p>
+      <h1>SMS Spam Detector</h1>
+      <p class="sub">TF-IDF models for Naive Bayes, Logistic Regression and Linear SVM.</p>
+      <p class="sub dataset" id="datasetLine"></p>
+    </div>
+    <nav aria-label="Page sections">
+      <a href="#classify">Classify</a>
+      <a href="#compare">Compare settings</a>
+      <a href="#models">Model performance</a>
+      <a href="#patterns">Spam patterns</a>
+      <a href="#errors">False positives</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main-content">
+
+<!-- ============================== CLASSIFY ============================== -->
+<section id="classify">
+  <h2>Classify a message</h2>
+  <form id="form" class="card">
+    <label for="msg">SMS text</label>
+    <textarea id="msg" rows="4" placeholder="Type or paste an SMS message…"></textarea>
+    <div class="row">
+      <span class="muted">Try:</span>
+      <div id="samples" class="chips"></div>
+    </div>
+    <div class="row">
+      <button type="submit" class="primary">Classify</button>
+      <button type="button" id="clear">Clear</button>
+      <span class="muted" id="charCount"></span>
+    </div>
+  </form>
+
+  <div id="result" class="hidden" aria-live="polite">
+    <div class="verdicts" id="verdicts"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Why? Terms that pushed the decision</h3>
+        <p class="muted small">Logistic Regression contribution of each term (weight × TF-IDF value). Positive values push toward spam.</p>
+        <div id="contrib"></div>
+      </div>
+      <div class="card">
+        <h3>Engineered features</h3>
+        <p class="muted small">Values extracted from this message beside the average spam and ham message.</p>
+        <table class="tbl" id="engTable"></table>
+        <h3 class="mt">Cleaned text the models see</h3>
+        <p class="mono small" id="cleaned"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== COMPARE ============================== -->
+<section id="compare">
+  <h2>TF-IDF settings × classifiers</h2>
+  <p class="muted">Stratified 80/20 split with random seed 42. CV F1 is the mean ± SD over 5 folds of the training set; the other metrics come from the held-out test set. Click a column header to sort. The best value in each column is shown in bold.</p>
+  <div class="card scroll"><table class="tbl sortable" id="gridTable"></table></div>
+  <div class="card" id="compareChartCard">
+    <h3>Test F1 by setting</h3>
+    <div class="legend" id="compareLegend"></div>
+    <div id="compareChart" class="chart"></div>
+  </div>
+</section>
+
+<!-- ============================== MODELS ============================== -->
+<section id="models">
+  <h2>Deployed models</h2>
+  <p class="muted" id="deployNote"></p>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>ROC curve (test set)</h3>
+      <p class="muted small">X-axis zoomed to 0–20% false-positive rate; every curve reaches TPR = 1 beyond it.</p>
+      <div class="legend" id="rocLegend"></div>
+      <div id="rocChart" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3>Confusion matrices (test set)</h3>
+      <div id="confusions" class="confusions"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PATTERNS ============================== -->
+<section id="patterns">
+  <h2>Common spam patterns</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Strongest spam terms</h3>
+      <p class="muted small">Largest positive Logistic Regression weights.</p>
+      <div id="spamTerms" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3>Strongest ham terms</h3>
+      <p class="muted small">Largest negative weights (shown as magnitude).</p>
+      <div id="hamTerms" class="chart"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Share of messages containing…</h3>
+      <table class="tbl" id="placeholderTable"></table>
+    </div>
+    <div class="card">
+      <h3>Average message profile</h3>
+      <table class="tbl" id="profileTable"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ERRORS ============================== -->
+<section id="errors">
+  <h2>Error analysis</h2>
+  <div class="row">
+    <label for="errModel">Model</label>
+    <select id="errModel"></select>
+    <div class="seg" id="errKind">
+      <button type="button" data-kind="false_positives" class="on">False positives (ham → spam)</button>
+      <button type="button" data-kind="false_negatives">False negatives (spam → ham)</button>
+    </div>
+  </div>
+  <p class="muted small" id="errNote"></p>
+  <ul class="errlist" id="errList"></ul>
+</section>
+
+</main>
+<footer class="wrap muted small">
+  Data: <a href="https://archive.ics.uci.edu/dataset/228/sms+spam+collection">UCI SMS Spam Collection</a>.
+  Models were trained by <code>src/train.py</code> and run entirely in your browser.
+</footer>
+<div id="tip" class="tip hidden" role="tooltip"></div>
+</div>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
